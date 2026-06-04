@@ -1,0 +1,45 @@
+def registrar_visitantes():
+    """
+    Solicita y registra los nombres de los visitantes para cada sala
+    y devuelve una lista única de todos los visitantes.
+    """
+    # Inicializa conjuntos para cada sala. Los conjuntos garantizan nombres únicos.
+    visitantes_sala1 = set()
+    visitantes_sala2 = set()
+    visitantes_sala3 = set()
+    print("--- Registro de visitantes ---")
+    # Solicita nombres para la sala 1
+    print("\nIngrese los nombres de los visitantes de la Sala 1 (escriba 'fin' para terminar):")
+    while True:
+        nombre = input("Nombre: ")
+        if nombre.lower() == 'fin':
+            break
+        visitantes_sala1.add(nombre.strip().capitalize())
+    # Solicita nombres para la sala 2
+    print("\nIngrese los nombres de los visitantes de la Sala 2 (escriba 'fin' para terminar):")
+    while True:
+        nombre = input("Nombre: ")
+        if nombre.lower() == 'fin':
+            break
+        visitantes_sala2.add(nombre.strip().capitalize())
+    # Solicita nombres para la sala 3
+    print("\nIngrese los nombres de los visitantes de la Sala 3 (escriba 'fin' para terminar):")
+    while True:
+        nombre = input("Nombre: ")
+        if nombre.lower() == 'fin':
+            break
+        visitantes_sala3.add(nombre.strip().capitalize())
+    # Une los conjuntos para obtener una lista única de todos los visitantes.
+    # El operador '|' realiza la operación de unión.
+    visitantes_unicos = visitantes_sala1 | visitantes_sala2 | visitantes_sala3
+
+    # Convierte el conjunto a una lista y la ordena alfabéticamente.
+    lista_final_visitantes = sorted(list(visitantes_unicos))
+    print("\n--- Lista Única de Visitantes ---")
+    if lista_final_visitantes:
+        for nombre in lista_final_visitantes:
+            print(nombre)
+    else:
+        print("No se registraron visitantes.")
+# Llama a la función para ejecutar el programa
+registrar_visitantes()
